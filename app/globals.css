@@ -96,7 +96,7 @@ code { font-family: var(--mono); font-size: 12px; background: var(--panel2); pad
 .tablewrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); }
 table { width: 100%; border-collapse: collapse; }
 main > table, main > div > table { border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); border-collapse: separate; border-spacing: 0; overflow: hidden; }
-.tablewrap > table { border: 0; }
+.tablewrap > table { border: 0; border-radius: 0; overflow: visible; }
 th, td { padding: 11px 14px; text-align: left; border-bottom: 1px solid var(--line); vertical-align: middle; }
 th { font-size: 11.5px; font-weight: 500; color: var(--muted); white-space: nowrap; background: var(--panel2); letter-spacing: 0; }
 th a { color: inherit; }
@@ -200,6 +200,29 @@ label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 6px
 .pod .meta b { color: var(--text); font-family: var(--mono); font-weight: 600; }
 @media (max-width: 1000px) { .podium { grid-template-columns: 1fr; } }
 
+.pod.talk { padding: 16px 20px 16px; }
+.pod.talk::after { display: none; }
+.talkhead { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; padding-bottom: 12px; margin-bottom: 14px; border-bottom: 1px solid var(--line); }
+.talkhead b { font-size: 16px; font-weight: 700; letter-spacing: -0.02em; }
+.talkhead span { font-size: 12px; color: var(--muted); }
+.pod.talk .place { color: var(--muted); letter-spacing: 0.06em; }
+.pod.talk .name { font-size: 20px; margin: 6px 0 10px; color: var(--text); }
+.pod.talk a.name:hover { text-decoration: underline; text-underline-offset: 4px; }
+.talknums { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 12.5px; color: var(--muted); margin-bottom: 14px; }
+.talknums b { color: var(--text); font-family: var(--mono); font-weight: 600; font-size: 14px; }
+.talkrow { display: flex; gap: 10px; font-size: 12.5px; padding-top: 9px; margin-top: 9px; border-top: 1px solid var(--line); line-height: 1.55; }
+.talkrow .lbl { flex: none; width: 38px; color: var(--faint); }
+.pickhead { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+.pickhead .talkdiff { flex: none; }
+.base { font-family: var(--mono); font-size: 12.5px; min-width: 52px; text-align: right; color: var(--muted); }
+.talkdiff { display: flex; align-items: baseline; gap: 10px; }
+.talkdiff + .talkdiff { margin-top: 3px; }
+.talkdiff a { color: var(--text); flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.talkrow > span:last-child { flex: 1; min-width: 0; }
+.d { font-family: var(--mono); font-weight: 600; font-size: 12.5px; min-width: 52px; text-align: right; }
+.d.good { color: var(--ok); }
+.d.bad { color: var(--no); }
+.d.even { color: var(--faint); }
 .avatar { flex: none; width: 26px; height: 26px; border-radius: 8px; display: grid; place-items: center; font-size: 12px; font-weight: 700; color: #0a0a0a; text-transform: uppercase; }
 .avatar.sm { width: 20px; height: 20px; border-radius: 6px; font-size: 10px; }
 .model { display: flex; align-items: center; gap: 11px; min-width: 250px; }
@@ -213,6 +236,20 @@ label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 6px
 .levels i { width: 18px; height: 18px; border-radius: 4px; display: grid; place-items: center; font-style: normal; font-family: var(--mono); font-size: 10px; font-weight: 600; border: 1px solid var(--line2); color: var(--faint); }
 .levels i.full { background: var(--text); border-color: var(--text); color: var(--bg); }
 .levels i.half { border-color: var(--text); color: var(--text); }
+/* 순위표: 순위와 모델 열은 좌우로 스크롤해도 제자리에 둔다. */
+.stick1, .stick2 { position: sticky; z-index: 2; background: var(--panel); }
+.stick1 { left: 0; width: 60px; min-width: 60px; max-width: 60px; }
+.stick2 { left: 60px; border-right: 1px solid var(--line2); }
+th.stick1, th.stick2 { background: var(--panel2); z-index: 3; }
+tbody tr:hover .stick1, tbody tr:hover .stick2 { background: var(--hover); }
+.switch { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 500; color: var(--muted); white-space: nowrap; }
+.switch:hover { color: var(--text); text-decoration: none; }
+.switch i { position: relative; width: 30px; height: 18px; border-radius: 99px; background: var(--line2); transition: background 0.15s; }
+.switch i::after { content: ''; position: absolute; top: 2px; left: 2px; width: 14px; height: 14px; border-radius: 50%; background: var(--panel); transition: transform 0.15s; }
+.switch.on { color: var(--text); }
+.switch.on i { background: var(--text); }
+.switch.on i::after { transform: translateX(12px); background: var(--bg); }
+.stat b small { font-size: 13px; color: var(--muted); font-weight: 400; }
 .rankno { font-family: var(--mono); font-weight: 600; width: 28px; height: 28px; border-radius: 8px; display: grid; place-items: center; font-size: 13px; color: var(--muted); }
 .rankno.r1 { color: #1a1400; background: var(--gold); }
 .rankno.r2 { color: #14161a; background: var(--silver); }

@@ -1,0 +1,11 @@
+{
+  "fx": 1400,
+  "inputChars": 12000,
+  "outputChars": 600,
+  "minScore": 300,
+  "minAdultRate": 0.8,
+  "talks": [
+    { "key": "basic", "name": "기본 상품", "price": 100, "maxCostRate": 0.3, "current": "provider/model-id" },
+    { "key": "premium", "name": "프리미엄 상품", "price": 300, "maxCostRate": 0.3, "current": "provider/model-id" }
+  ]
+}

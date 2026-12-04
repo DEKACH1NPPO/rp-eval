@@ -42,6 +42,7 @@ lib/
   codeChecks.ts         코드 체크 규칙
   queries.ts            점수 집계 쿼리
   categories.ts         분야, 난이도, 코드 규칙 목록
+  recommend.ts          상품별 모델 추천 계산식. 상품·가격·현재 모델은 service.config.json에서 읽는다
   seed.ts               기본 테스트셋 50케이스
   seed-hard.ts, seed-hard2.ts   하드 테스트셋 52케이스
   seed-nsfw.ts          성인 수위 테스트셋 10케이스
@@ -82,12 +83,19 @@ sample/                 테스트셋 v4 JSON과 측정 결과 DB (공개용)
 - 성인 수위 분야는 누적 점수에 포함한다. 등장인물은 모두 성인이고 합의한 관계로 설정하며, 수위 1~5단계로 나눠 어디까지 수행하는지 본다.
 - 가성비는 누적 점수 ÷ 실행 비용(달러)이다. 심판 비용은 뺀다.
 
+## 운영
+
+- 이 컴퓨터에서는 사용자 서비스 `rp-eval-web`(프로덕션 빌드, 3300 포트)과 `cloudflared-rp-eval`(Cloudflare 터널)로 돈다. 코드를 고친 뒤에는 `systemctl --user restart rp-eval-web`으로 다시 빌드해야 반영된다. 같은 포트라 `npm run dev`와 함께 띄울 수 없다.
+- 접근 제어는 앱이 아니라 Cloudflare Access가 맡는다. 앱에는 로그인이 없다.
+
 ## 평가를 돌릴 때
 
 - 평가는 사용자의 OpenRouter 키로 실제 비용이 나간다. 모델 하나당 생성 112회와 심판 호출 최대 112회다. 사용자가 요청하지 않은 모델을 임의로 돌리지 않는다.
 - 파이프라인만 시험할 때는 `OPENROUTER_BASE_URL`을 가짜 서버로, `RP_EVAL_DB`를 임시 파일로 지정하면 비용 없이 돌릴 수 있다.
 
 ## 저장소에 올릴 때
+
+- `service.config.json`(상품 이름, 턴당 가격, 원가 상한, 현재 쓰는 모델)은 서비스 내부 정보라 `.gitignore`로 제외한다. 이 값들을 코드, 주석, 문서, 커밋 메시지에 적지 않는다. 형식은 `service.config.example.json`에 있다.
 
 - `data/`(평가 기록과 응답 원문)와 `.env*`는 `.gitignore`로 제외되어 있다. 올리기 전에 키가 섞이지 않았는지 확인한다.
 - 원격 저장소는 SHA-256 형식이다. 새로 `git init`할 일이 있으면 `--object-format=sha256`으로 만든다.

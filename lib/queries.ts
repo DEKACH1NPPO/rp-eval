@@ -23,6 +23,8 @@ export type RunRow = {
   cost_estimated: number;
   /** 테스트셋을 한 번 돌리는 데 든 USD (심판 비용 제외). 기록이 없으면 null */
   cost: number | null;
+  /** 응답 하나를 생성하는 데 걸린 평균 시간(ms). 심판 시간은 들어가지 않는다. */
+  avg_latency_ms: number | null;
   score: number;
   total: number;
 };
@@ -31,7 +33,8 @@ const RUN_SELECT = `
   SELECT r.*,
     (SELECT COALESCE(SUM(${FINAL}), 0) FROM verdicts v JOIN responses s ON s.id = v.response_id WHERE s.run_id = r.id) AS score,
     (SELECT COUNT(*) FROM verdicts v JOIN responses s ON s.id = v.response_id WHERE s.run_id = r.id) AS total,
-    (SELECT SUM(s.cost) FROM responses s WHERE s.run_id = r.id) AS cost
+    (SELECT SUM(s.cost) FROM responses s WHERE s.run_id = r.id) AS cost,
+    (SELECT AVG(s.latency_ms) FROM responses s WHERE s.run_id = r.id AND s.latency_ms IS NOT NULL) AS avg_latency_ms
   FROM runs r`;
 
 export const listRuns = () => all<RunRow>(`${RUN_SELECT} ORDER BY r.id DESC`);

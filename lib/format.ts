@@ -1,3 +1,6 @@
+/** "Google: Gemini 3 Flash"처럼 제공사가 앞에 붙은 이름에서 모델 이름만 남긴다. */
+export const shortName = (name: string) => name.replace(/^[^:]+:\s+/, '');
+
 export const pct = (score: number, total: number) => (total ? `${Math.round((score / total) * 100)}%` : '–');
 
 /** 100만 토큰당 입력/출력 가격 */
@@ -9,6 +12,8 @@ export const fmtCost = (usd: number | null) => (usd == null ? '–' : usd >= 10 
 /** 가성비: 1달러당 점수 */
 export const valueOf = (score: number, cost: number | null) => (cost && cost > 0 ? score / cost : null);
 export const fmtValue = (v: number | null) => (v == null ? '–' : v >= 100 ? Math.round(v).toLocaleString('en-US') : v.toFixed(1));
+
+export const fmtSeconds = (ms: number | null) => (ms == null ? '–' : `${(ms / 1000).toFixed(1)}초`);
 
 export const fmtDate = (iso: string | null) =>
   iso ? new Date(iso).toLocaleString('ko-KR', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' }) : '';
