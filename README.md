@@ -14,6 +14,22 @@ cp .env.example .env.local   # OPENROUTER_API_KEY 입력
 npm run dev                  # http://localhost:3300
 ```
 
+## 샘플 데이터
+
+`sample/` 폴더에 테스트셋 v4와 그 측정 결과가 들어 있습니다.
+
+- `sample/testset-v4.json`: 테스트셋 v4 전체(112케이스, 체크 352개). 케이스마다 분야, 난이도, 캐릭터 설정, 대화, 체크가 들어 있습니다.
+- `sample/rp-eval-sample.db`: 테스트셋 v4로 15개 모델을 돌린 결과가 담긴 SQLite 파일. 응답 원문, 체크별 판정과 근거, 추론 설정, 비용이 들어 있습니다.
+
+샘플 결과를 앱에서 보려면 DB 자리에 복사한 뒤 실행하세요. API 키 없이도 리더보드, 실행 상세, 비교 화면을 볼 수 있습니다.
+
+```bash
+mkdir -p data && cp sample/rp-eval-sample.db data/rp-eval.db
+npm run dev
+```
+
+공개 저장소용이라 성인 수위 3단계 이상 케이스는 응답 원문과 판정 근거를 뺐습니다. 판정 결과와 점수는 그대로입니다.
+
 ## 화면
 
 - **랭킹** (`/`): 테스트셋 버전별 누적 점수 순위. 분야 이름을 누르면 그 분야로 정렬합니다.
