@@ -9,3 +9,4 @@ sample/*.db-wal
 sample/*.db-shm
 # 서비스 상품·가격·현재 모델 설정 (공개하지 않는다)
 service.config.json
+CLAUDE.local.md
